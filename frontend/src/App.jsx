@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import api, { getErrorMessage } from "./api";
 import Cart from "./Cart";
 import Login from "./Login";
+import Orders from "./Orders";
 import "./App.css";
 
 function App() {
@@ -84,12 +85,17 @@ function App() {
     return <Cart onBack={() => setView("products")} onLogout={logout} />;
   }
 
+  if (view === "orders") {
+    return <Orders onBack={() => setView("products")} onLogout={logout} />;
+  }
+
   return (
     <main className="container">
       <header>
         <h1>Products</h1>
         <div>
           <button onClick={() => setView("cart")}>Cart</button>
+          <button onClick={() => setView("orders")}>Orders</button>
           <button onClick={logout}>Log out</button>
         </div>
       </header>
